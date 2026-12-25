@@ -16,9 +16,6 @@ export function Footer({ onBack }: FooterProps) {
         <p className="with-love">{config.footer.withLove}</p>
         <Monogram />
         <p className="contact">{config.footer.contact}</p>
-        <a className="email" href={`mailto:${config.footer.email}`}>
-          {config.footer.email}
-        </a>
         <button type="button" className="back-link" onClick={onBack}>
           {config.footer.back}
         </button>
