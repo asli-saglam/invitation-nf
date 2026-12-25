@@ -3,6 +3,7 @@
 :root {
   --cream: #fdfaf3;
   --wine: #5a1f26;
+  --button: #54151b;
   --intro: #f6ece4;
   --seal-ink: #d8c6ac;
   --load: #4a141c;
@@ -455,8 +456,25 @@ img {
   line-height: 1;
 }
 
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 51%;
+  min-width: 200px;
+  height: 44px;
+  margin-top: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button);
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
 .closing {
-  margin: 56px 0 0;
+  margin: 40px 0 0;
   font-size: 16px;
 }
 
@@ -549,6 +567,7 @@ img {
 }
 
 .intro:focus-visible,
+.share-btn:focus-visible,
 .back-link:focus-visible {
   outline: 2px solid var(--intro);
   outline-offset: 3px;

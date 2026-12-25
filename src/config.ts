@@ -11,6 +11,12 @@ export const config = {
   meetUs: "Buluşma yerimiz",
   place: "Ordu / Gülyalı",
   timeText: "19:00",
+  share: {
+    label: "Davetiyeyi paylaşın",
+    copied: "Bağlantı kopyalandı",
+    title: "Nazlı & Fatih",
+    text: "Nazlı & Fatih düğün davetiyesi",
+  },
   closing: "Birlikte kutlamayı sabırsızlıkla bekliyoruz.",
   footer: {
     withLove: "Sevgiyle",

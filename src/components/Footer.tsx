@@ -10,7 +10,7 @@ type FooterProps = {
 export function Footer({ onBack }: FooterProps) {
   return (
     <footer className="footer reveal-late">
-      <Asset file={assetFiles.footerBg} alt="" className="footer-bg" />
+      <Asset file={assetFiles.footerBg} alt="" className="footer-bg" fetchPriority="low" />
       <div className="footer-shade" />
       <div className="footer-copy">
         <p className="with-love">{config.footer.withLove}</p>
