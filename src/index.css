@@ -171,11 +171,12 @@ img {
   height: auto;
   transform: translate(-50%, -50%);
   font-family: "Cormorant", serif;
+  font-style: italic;
   font-weight: 500;
   font-variant-caps: normal;
   font-variant-numeric: lining-nums;
-  font-size: 4.7cqw;
-  letter-spacing: 0.03em;
+  font-size: 4cqw;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
