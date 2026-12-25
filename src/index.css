@@ -3,7 +3,6 @@
 :root {
   --cream: #fdfaf3;
   --wine: #5a1f26;
-  --button: #54151b;
   --intro: #f6ece4;
   --seal-ink: #d8c6ac;
   --load: #4a141c;
@@ -124,17 +123,12 @@ img {
 }
 
 .card-copy {
-  padding: 14% 10% 42%;
-  justify-content: flex-start;
-}
-
-.card-kicker {
-  margin: 0 0 6px;
-  font-family: "Cormorant", serif;
-  font-size: 2.25cqw;
-  font-weight: 500;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.06em;
+  inset: auto;
+  left: 50%;
+  top: 36.5%;
+  width: 80%;
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 
 .card-name,
@@ -160,7 +154,7 @@ img {
 .heart-date {
   inset: auto;
   left: 50%;
-  top: 40%;
+  top: 42%;
   width: auto;
   max-width: 62%;
   height: auto;
@@ -186,6 +180,7 @@ img {
   font-variant-caps: normal;
   font-size: 2.8cqw;
   letter-spacing: 0.04em;
+  white-space: nowrap;
   color: var(--seal-ink);
   text-shadow:
     0 1px 0 #fff8ea,
@@ -366,14 +361,15 @@ img {
 }
 
 .scene {
-  margin-bottom: 28px;
+  margin-bottom: 0;
 }
 
 .details {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px 20px 0;
+  padding: 0 20px 0;
+  margin-top: -18px;
   text-align: center;
 }
 
@@ -398,11 +394,6 @@ img {
 .time {
   margin: 4px 0 0;
   font-size: 16px;
-}
-
-.note {
-  margin: 20px 0 0;
-  font-size: 15px;
 }
 
 .countdown {
@@ -447,23 +438,8 @@ img {
   line-height: 1;
 }
 
-.share-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 51%;
-  min-width: 200px;
-  height: 44px;
-  margin-top: 56px;
-  border-radius: 14px;
-  background: var(--button);
-  color: var(--cream);
-  text-decoration: none;
-  letter-spacing: 0.02em;
-}
-
 .closing {
-  margin: 40px 0 0;
+  margin: 56px 0 0;
   font-size: 16px;
 }
 
@@ -564,7 +540,6 @@ img {
 }
 
 .intro:focus-visible,
-.share-btn:focus-visible,
 .back-link:focus-visible,
 .email:focus-visible {
   outline: 2px solid var(--intro);

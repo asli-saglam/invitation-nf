@@ -201,7 +201,6 @@ function hideScene() {
     gsap.set(".anim-full", { opacity: 0, y: reduced ? 0 : 24, scale: reduced ? 1 : 0.98 });
   }
   gsap.set(".anim-countdown", { opacity: 0 });
-  gsap.set(".anim-button", { opacity: 0 });
   gsap.set(".reveal-late", { opacity: 0, y: reduced ? 0 : 12 });
   const lines = document.querySelectorAll(".wipe-line");
   if (reduced) {
@@ -253,6 +252,5 @@ function buildSceneTimeline(instant = false) {
     );
   }
 
-  tl.to(".anim-button", { opacity: 1, duration: reduced ? 0.25 : 0.9 }, reduced ? 0 : 0.7);
   return tl;
 }

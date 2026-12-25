@@ -133,7 +133,6 @@ export function EnvelopeScene({ debugActions }: EnvelopeSceneProps) {
             >
               <Asset file={assetFiles.card} alt="" />
               <div className="card-copy">
-                <p className="card-kicker">{config.saveTheDate}</p>
                 <p className="card-name">{config.cardName1}</p>
                 <p className="card-amp">&</p>
                 <p className="card-name">{config.cardName2}</p>
