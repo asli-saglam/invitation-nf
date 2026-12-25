@@ -11,7 +11,7 @@ import { clearWipe, prefersReducedMotion, wipeMask } from "./motion";
 type Phase = "intro" | "opening" | "open";
 
 export default function App() {
-  const [ready, setReady] = useState(false);
+  const ready = true;
   const [phase, setPhase] = useState<Phase>("intro");
   const [cycle, setCycle] = useState(0);
   const introRef = useRef<HTMLButtonElement>(null);
@@ -21,18 +21,8 @@ export default function App() {
   const reduced = useRef(false);
 
   useEffect(() => {
-    let cancelled = false;
     reduced.current = prefersReducedMotion();
-    preloadAssets()
-      .then(() => {
-        if (!cancelled) setReady(true);
-      })
-      .catch(() => {
-        if (!cancelled) setReady(true);
-      });
-    return () => {
-      cancelled = true;
-    };
+    void preloadAssets();
   }, []);
 
   useLayoutEffect(() => {
@@ -49,8 +39,16 @@ export default function App() {
 
   useLayoutEffect(() => {
     if (!ready) return;
-    hideScene();
-    playIntro();
+    try {
+      hideScene();
+      playIntro();
+    } catch {
+      introRef.current?.classList.add("is-static");
+      document.querySelectorAll<HTMLElement>(".intro-word, .intro-cta").forEach((node) => {
+        node.style.opacity = "1";
+        node.style.transform = "none";
+      });
+    }
     return () => {
       introTl.current?.kill();
       openTl.current?.kill();
@@ -105,6 +103,7 @@ export default function App() {
 
   const openInvite = () => {
     if (!ready || phase !== "intro") return;
+    document.querySelector(".page")?.classList.remove("is-behind");
     setPhase("opening");
     introTl.current?.kill();
 
@@ -164,7 +163,7 @@ export default function App() {
         <Intro key={cycle} ref={introRef} ready={ready} onOpen={openInvite} />
       ) : null}
 
-      <main className="page" aria-hidden={phase !== "open"}>
+      <main className={phase === "intro" ? "page is-behind" : "page"} aria-hidden={phase !== "open"}>
         <div className="column">
           <EnvelopeScene
             debugActions={

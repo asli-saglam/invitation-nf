@@ -66,6 +66,10 @@ img {
     env(safe-area-inset-left);
 }
 
+.page.is-behind {
+  visibility: hidden;
+}
+
 .column {
   width: min(100%, 430px);
   position: relative;
@@ -337,6 +341,11 @@ img {
 .intro-word,
 .intro-cta {
   opacity: 0;
+}
+
+.intro.is-static .intro-word,
+.intro.is-static .intro-cta {
+  opacity: 1;
 }
 
 .intro-seal-wrap {
