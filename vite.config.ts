@@ -4,4 +4,8 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    target: ["es2020", "chrome90", "safari15", "ios15"],
+    cssTarget: ["chrome90", "safari15", "ios15"],
+  },
 });

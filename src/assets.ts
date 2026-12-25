@@ -30,19 +30,33 @@ export function assetUrl(file: string) {
   return `/assets/${file}`;
 }
 
-export async function decodeAsset(file: string) {
-  const image = new Image();
-  image.src = assetUrl(file);
-  try {
-    await image.decode();
-    return true;
-  } catch {
-    return false;
-  }
+const PRELOAD_TIMEOUT_MS = 8000;
+
+export function loadAsset(file: string) {
+  return new Promise<boolean>((resolve) => {
+    const image = new Image();
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      image.onload = null;
+      image.onerror = null;
+      resolve(ok);
+    };
+    image.onload = () => finish(true);
+    image.onerror = () => finish(false);
+    image.src = assetUrl(file);
+    if (image.complete) finish(image.naturalWidth > 0);
+  });
 }
 
 export async function preloadAssets() {
   const files = requiredAssets();
-  const results = await Promise.all(files.map((file) => decodeAsset(file)));
-  return files.filter((_, index) => !results[index]);
+  const loaded = Promise.all(files.map((file) => loadAsset(file))).then((results) =>
+    files.filter((_, index) => !results[index]),
+  );
+  const timedOut = new Promise<string[]>((resolve) => {
+    window.setTimeout(() => resolve([]), PRELOAD_TIMEOUT_MS);
+  });
+  return Promise.race([loaded, timedOut]);
 }

@@ -18,7 +18,11 @@ const layeredIds: LayerId[] = [
 ];
 
 function cloneLayout(): LayoutState {
-  return structuredClone(layout);
+  const next = {} as LayoutState;
+  (Object.keys(layout) as LayerId[]).forEach((id) => {
+    next[id] = { ...layout[id] };
+  });
+  return next;
 }
 
 function boxStyle(box: LayerBox) {

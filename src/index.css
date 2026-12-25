@@ -30,7 +30,14 @@ body.is-loading {
 html.is-locked,
 body.is-locked {
   overflow: hidden;
-  height: 100dvh;
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  html.is-locked,
+  body.is-locked {
+    height: 100dvh;
+  }
 }
 
 body {
@@ -51,7 +58,7 @@ img {
 }
 
 .page {
-  min-height: 100dvh;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   background: var(--cream);
@@ -255,7 +262,7 @@ img {
   z-index: 30;
   display: block;
   width: 100%;
-  height: 100dvh;
+  height: 100vh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
     env(safe-area-inset-left);
   border: 0;
@@ -540,4 +547,14 @@ img {
 :focus-visible {
   outline: 2px solid var(--wine);
   outline-offset: 3px;
+}
+
+@supports (height: 100dvh) {
+  .page {
+    min-height: 100dvh;
+  }
+
+  .intro {
+    height: 100dvh;
+  }
 }

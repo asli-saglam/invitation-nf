@@ -23,9 +23,13 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     reduced.current = prefersReducedMotion();
-    preloadAssets().then(() => {
-      if (!cancelled) setReady(true);
-    });
+    preloadAssets()
+      .then(() => {
+        if (!cancelled) setReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) setReady(true);
+      });
     return () => {
       cancelled = true;
     };

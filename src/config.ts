@@ -9,7 +9,7 @@ export const config = {
   intro: "A LOVE LETTER FROM",
   openCta: "OPEN THE INVITATION",
   meetUs: "Buluşma yerimiz",
-  place: "Ordu",
+  place: "Ordu / Gülyalı",
   timeText: "19:00",
   closing: "Birlikte kutlamayı sabırsızlıkla bekliyoruz.",
   footer: {
